@@ -1,0 +1,1 @@
+Set LAN mode in Yeelight mobile app.
