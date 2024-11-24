@@ -8,6 +8,6 @@ What You’ll Find Here:
 - **Advanced Development Topics:** Tips and tutorials for customizing and extending the API for unique needs.
 - **Troubleshooting:** Common issues, solutions, and best practices for maintaining a smooth experience.
 
-## Contributing to the Wiki
+## Contributing
 
 We welcome contributions from the community! If you have insights, enhancements, or additional documentation, please feel free to contribute. Let’s make this a collaborative and evolving knowledge base.
