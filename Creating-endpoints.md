@@ -1,0 +1,1 @@
+User guide for creating endpoint for devices and apps
