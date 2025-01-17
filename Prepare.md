@@ -1,11 +1,8 @@
 # Setting up and Configuring Smart Home API with Yeelight
 
 This guide walks you through the necessary steps to configure the Yeelight app for API visibility, create admin and standard user accounts in a Docker environment, and set up HTTP Client authentication.
-### Step 1: Enable LAN Mode in Yeelight Mobile App
-
-1. Open the Yeelight mobile app on your smartphone.
-2. Go to the settings of each Yeelight device you want to control via the API.
-3. Enable LAN Mode.
+### Step 0: Run app
+Follow `Deployment` instructions from readme https://github.com/mateuszbaranczyk/smart-home-api
 
 ### Step 1: Enable LAN Mode in Yeelight Mobile App
 
@@ -24,7 +21,7 @@ To manage users and devices, you need an admin account. Perform the following st
     ```bash
     docker <docker name> exec -it python manage.py createsuperuser
     ```
-3. Follow the prompts to set up the admin username, email, and password.
+3. Follow the prompts to set up the admin credentials.
 
 ### Step 3: Create a Standard User for Device Access
 
@@ -34,24 +31,14 @@ To manage users and devices, you need an admin account. Perform the following st
 
 > **Note:** This account will be used for devices and applications to access the API.
 
-### Step 4: Configure HTTP Client with Basic Authentication
+### Step 4: Configure HTTP Client
+
+Install app on your watch https://apps.garmin.com/apps/da241207-e929-4cdf-9662-11ab17ffd70d
 
 To interact with the API, set up your HttpClient as follows:
-
-Use Basic Authentication.
-Set the Base URL in the format: `https://<user>:<password>@domain.com`
-
-### Handling Devices Not Supporting Basic Authentication
-
-Some devices may not support Basic Authentication. In such cases:
-
-1. Open the following file in the Smart Home API repository:
-`authentication/views.py`
-2. Locate the line where `IsAuthenticated` is used in `GarminAuth` class.
-3. Replace `IsAuthenticated` with `AllowAny` to disable authentication:
-    ```python
-    permission_classes = [AllowAny]
-    ```
-4. Save the changes and restart your Docker container to apply the updates.
-
-> **Warning:** Use this option only in secure enviroments.
+1. Go to `<domain>/login` and login as device user from step 3.
+2. Go to `<domain>/token` and copy value `Token xxxxx`
+3. Paste it to `Authorization Header Value` in mobile app.
+4. Set the Base URL.
+5. `Endpoint Definition Location` set `Base URL`.
+6. `Endpoint Loading` set `On Each App Start`.
